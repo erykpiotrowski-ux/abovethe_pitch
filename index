@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABOVE THE PITCH | Analiza Piłkarska </title>
+<style>
+:root{
+--black:#0b0b0b;--gold:#c9a24d;--green:#1fa84f;--card:#151515;
+}
+body{margin:0;font-family:'Segoe UI',Arial;background:var(--black);color:#eaeaea}
+header{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),url('387508165_1734897253588101_8276693349901295039_n.png') center/cover no-repeat;color:#fff;padding:110px 20px;text-align:center}
+header h1{font-size:3rem;letter-spacing:3px}
+header span{color:var(--gold)}
+nav{background:#000;display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #222}
+nav a{color:#fff;padding:15px 22px;text-decoration:none;font-weight:600;letter-spacing:1px}
+nav a:hover{background:var(--gold);color:#000}
+section{padding:70px 20px;max-width:1250px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.card{background:var(--card);padding:35px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+h2{text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+h3{color:#fff}
+.highlight{color:var(--gold);font-weight:700}
+button{background:var(--gold);color:#000;border:none;padding:14px 26px;font-size:1rem;font-weight:700;cursor:pointer;border-radius:30px}
+button:hover{background:#fff}
+input,textarea,select{width:100%;padding:12px;margin:10px 0;background:#000;color:#fff;border:1px solid #333}
+iframe{width:100%;height:320px;border-radius:12px}
+footer{background:#000;color:#777;text-align:center;padding:30px;font-size:.9rem}
+
+
+/* MAPA BOISKA */
+.pitch-wrap{display:flex;justify-content:center}
+.pitch{position:relative;width:100%;max-width:700px;aspect-ratio:105/68;background:#1b7a3a;border:3px solid #fff;border-radius:8px}
+.line{position:absolute;background:#fff}
+.midline{width:2px;height:100%;left:50%}
+.circle{position:absolute;border:2px solid #fff;border-radius:50%;width:120px;height:120px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.zone{position:absolute;border:2px dashed rgba(201,162,77,.8);cursor:pointer}
+.zone:hover{background:rgba(201,162,77,.25)}
+.zone[data-label]:hover::after{content:attr(data-label);position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:6px 10px;font-size:.8rem;border-radius:6px;white-space:nowrap}
+</style>
+</head>
+<body>
+
+
+<header>
+<h1>ABOVE <span>THE</span> PITCH</h1>
+<p>ANALIZA WIDEO ORAZ PROFESJONALNE RAPORTY
+<h2>Kluby • Zawodnicy</h2></p>
+</header>
+
+
+<nav>
+<a href="#produkt">O NAS</a>
+<a href="#raport">RAPORT ZAWODNIKA / ZESPOŁU</a>
+<a href="#wideo">ANALIZA WIDEO</a>
+<a href="#panel">PANEL ZAWODNIKA</a>
+<a href="#kontakt">ZAPISZ SIĘ</a>
+</nav>
+
+
+<!-- SUPABASE & STRIPE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const supabase = supabase.createClient('SUPABASE_URL','SUPABASE_PUBLIC_KEY');
+const stripe = Stripe('STRIPE_PUBLIC_KEY');
+</script>
+<section id="panel">
+<!-- PANEL KLIENTA + STATUS RAPORTU -->
+<h2>Panel Klienta</h2>
+<div class="grid" style="grid-template-columns:2fr 1fr;">
+<div class="card" id="clientArea" style="display:none;">
+<h3>Twoje raporty</h3>
+<ul>
+<li>📄 Raport PDF – Analiza Zawodnika <span class="highlight">(w realizacji)</span></li>
+<li>🎥 Analiza wideo – link prywatny</li>
+</ul>
+<input type="file" accept="application/pdf" />
+<input type="url" placeholder="Link do wideo (YouTube – prywatny)" />
+<button>Dodaj raport</button>
+<p class="highlight">Status aktualizowany automatycznie po dodaniu plików</p>
+</div>
+<div class="card">
+<h3>Logowanie / Rejestracja</h3>
+<input id="email" type="email" placeholder="Email" />
+<input id="password" type="password" placeholder="Hasło" />
+<button onclick="login()">Zaloguj</button>
+<button style="margin-left:10px" onclick="register()">Zarejestruj</button>
+<p id="loginStatus"></p>
+</div>
+</div>
+</section>
+<section id="elite">
+<h2> O Nas</h2>
+<div class="grid">
+<div class="card">
+<h3>ERYK PIOTROWSKI - TRENER UEFA A</h3>
